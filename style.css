@@ -1,0 +1,249 @@
+:root{
+  --bg:#ffffff;
+  --fg:#111;
+  --accent:#111;
+  --muted:#666;
+  --btn-size:160px;
+  --btn-bg: #f7f7f7; /* ...existing default light */
+  --btn-bg2: #eaeaea; /* ...existing default dark */
+}
+
+/* Reset */
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family:"Noto Sans",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  color:var(--fg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:24px;
+}
+
+.container{
+  max-width:520px;
+  width:100%;
+  text-align:center;
+}
+
+.title{
+  margin:0 0 18px 0;
+  font-size:20px;
+  font-weight:700;
+}
+
+.button-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:14px;
+  margin-bottom:12px;
+}
+
+/* Main squish button */
+.squish-btn{
+  width:var(--btn-size);
+  height:var(--btn-size);
+  border-radius:50%;
+  border:0;
+  background:linear-gradient(180deg, var(--btn-bg), var(--btn-bg2));
+  box-shadow: 0 8px 18px rgba(17,17,17,0.12), inset 0 -6px 14px rgba(0,0,0,0.04);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  user-select:none;
+  transition:transform 180ms cubic-bezier(.22,.9,.3,1), box-shadow 180ms;
+  outline: none;
+  position:relative;
+  color:var(--accent);
+}
+
+.squish-btn:active{ transform:scale(.92) translateY(2px); box-shadow:0 6px 12px rgba(17,17,17,0.10); }
+
+.btn-text{
+  pointer-events:none;
+  transform-origin:center;
+  transition:transform 120ms;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+}
+
+/* small reusable icon sizing */
+.icon{
+  display:block;
+  color:var(--accent);
+  width:1.4em;
+  height:1.4em;
+}
+
+/* label with icon and checkbox */
+.icon-label{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  cursor:pointer;
+}
+
+/* hide default checkbox visuals but keep accessible */
+.icon-label input[type="checkbox"]{
+  width:18px;
+  height:18px;
+  margin:0;
+  accent-color:var(--accent);
+}
+
+/* visually-hidden utility for accessibility (if needed) */
+.visually-hidden{
+  position:absolute!important;
+  height:1px;width:1px;
+  overflow:hidden;clip:rect(1px,1px,1px,1px);
+  white-space:nowrap;border:0;padding:0;margin:-1px;
+}
+
+/* Meter showing charge */
+.meter{
+  width:220px;
+  height:10px;
+  background:#f1f1f1;
+  border-radius:999px;
+  overflow:hidden;
+  display:none;
+}
+.meter-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#111,#444);
+  transition:width 120ms linear;
+}
+
+/* Controls (now used inside floating panel) */
+.controls{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:6px;
+  color:var(--muted);
+  font-size:14px;
+}
+.controls label{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+.link-btn{
+  border:0;
+  background:transparent;
+  color:var(--accent);
+  text-decoration:underline;
+  cursor:pointer;
+  padding:6px;
+  font-size:13px;
+}
+
+/* Hint */
+.hint{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+/* Minimal responsive */
+@media (max-width:420px){
+  :root{--btn-size:130px}
+  .meter{width:170px}
+}
+
+/* shapes for button */
+.squish-btn.round{ border-radius:50%; }
+.squish-btn.pill{ border-radius:999px; }
+.squish-btn.square{ border-radius:14px; }
+
+/* style-controls layout */
+.style-controls{
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+/* make color input and select compact */
+.style-controls input[type="range"]{ width:120px; }
+.style-controls input[type="color"]{ width:36px; height:28px; padding:0; border-radius:6px; border:1px solid #ddd; }
+.style-controls select{ padding:6px 8px; border-radius:6px; border:1px solid #ddd; background:white; }
+
+/* Floating settings UI */
+.settings-floating{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  z-index:60;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:10px;
+}
+
+/* Toggle button */
+.settings-toggle{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  border:0;
+  background:linear-gradient(180deg, #fff, #f3f3f3);
+  box-shadow: 0 8px 18px rgba(17,17,17,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  color:var(--accent);
+  transition:transform 160ms ease;
+}
+.settings-toggle:active{ transform:scale(.96); }
+
+/* Panel */
+.settings-panel{
+  width:320px;
+  max-width:calc(100vw - 36px);
+  background: white;
+  border-radius:12px;
+  box-shadow: 0 18px 40px rgba(17,17,17,0.12);
+  padding:12px;
+  display:none;
+  align-items:center;
+  justify-content:center;
+}
+
+/* when open */
+.settings-floating.open .settings-panel{
+  display:flex;
+  animation: popIn 160ms cubic-bezier(.2,.9,.3,1);
+}
+@keyframes popIn{
+  from{ transform: translateY(6px) scale(.98); opacity:0 }
+  to{ transform: translateY(0) scale(1); opacity:1 }
+}
+
+/* compact layout adjustments */
+.settings-panel .controls{
+  gap:8px;
+  padding:6px 4px;
+}
+
+/* ensure icons inside panel are a bit smaller */
+.settings-panel .icon{ width:1.1em; height:1.1em; }
+
+/* reduce clutter on very small screens */
+@media (max-width:420px){
+  .settings-panel{ width:92%; right:8px; bottom:8px; }
+  .settings-toggle{ width:44px; height:44px; }
+}
